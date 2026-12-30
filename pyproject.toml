@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ledgeropolis-youtube-mcp"
+version = "1.0.0"
+description = "Ledgeropolis YouTube MCP: read-only analytics, private-only uploads. Hardened custom build."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# Exact pins; full transitive lock in requirements.lock.txt
+dependencies = [
+    "mcp==2.4.1",
+    "google-api-python-client==2.204.1",
+    "google-auth-oauthlib==1.6.0",
+    "tzdata==2026.6",
+]
+
+[project.scripts]
+ledgeropolis-youtube-mcp = "ledgeropolis_yt_mcp.server:main"
+ledgeropolis-youtube-auth = "ledgeropolis_yt_mcp.auth_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ledgeropolis_yt_mcp"]
